@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nehaa ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family:'Comic Sans MS', cursive;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+.card{
+background:rgba(255,255,255,0.15);
+padding:40px;
+border-radius:25px;
+width:90%;
+max-width:600px;
+box-shadow:0 0 40px rgba(0,0,0,0.2);
+position:relative;
+z-index:2;
+}
+
+button{
+background:#ff4d6d;
+border:none;
+padding:12px 22px;
+margin:8px;
+border-radius:15px;
+font-size:16px;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#ff1e4d;
+}
+
+.hearts{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:1;
+}
+
+.heart{
+position:absolute;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:0;}
+50%{opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="card">
+<h1 id="title"></h1>
+<p id="text"></p>
+<div id="buttons"></div>
+</div>
+
+<script>
+
+const pages = [
+{
+title:"Hi Nehaa ❤️",
+text:"I'm going to ask you a very important question but before I do, you need to surpass these questions 💕<br><br>Also I hope you had an amazing fucking day you awesome ray of fuckery fucking sunshine ☀️💖",
+buttons:[{label:"Start 💘", action:"next"}]
+},
+
+{
+title:"What's my favorite feature about you? 😌",
+buttons:[
+{label:"A. Eyes", correct:false},
+{label:"B. Forehead", correct:false},
+{label:"C. Smile", correct:false},
+{label:"D. Lips", correct:false},
+{label:"E. All of the above", correct:true}
+]
+},
+
+{
+title:"What movie did we see when we first hung out? 🎬",
+buttons:[
+{label:"A. Spiderman", correct:false},
+{label:"B. Get Out", correct:false},
+{label:"C. Saaiyara", correct:false},
+{label:"D. Final Destination Bloodline", correct:true}
+]
+},
+
+{
+title:"First nickname I gave you? 😏",
+buttons:[
+{label:"A. Nunu", correct:true},
+{label:"B. Chasmish", correct:false},
+{label:"C. 4 eyes", correct:false},
+{label:"D. Ghanji chudail", correct:false}
+]
+},
+
+{
+title:"What is your real name? 👀",
+buttons:[
+{label:"A. Tyler", correct:false},
+{label:"B. Samia", correct:true},
+{label:"C. Steph", correct:false},
+{label:"D. Mily", correct:false}
+]
+},
+
+{
+title:"What bookstore did we go to together? 📚",
+buttons:[
+{label:"A. The Strand", correct:false},
+{label:"B. Barnes & Nobles", correct:true},
+{label:"C. Powells Books", correct:false},
+{label:"D. Fish Book Store", correct:false}
+]
+},
+
+{
+title:"What holiday had just passed when we first started talking? 🌙",
+buttons:[
+{label:"A. Eid al Fitr", correct:true},
+{label:"B. Christmas", correct:false},
+{label:"C. Valentine's Day", correct:false},
+{label:"D. Halloween", correct:false}
+]
+},
+
+{
+title:"Will you be my Valentine? 💖",
+valentine:true
+}
+];
+
+let currentPage = 0;
+
+function renderPage(){
+const page = pages[currentPage];
+document.getElementById("title").innerHTML = page.title;
+document.getElementById("text").innerHTML = page.text || "";
+const buttonsDiv = document.getElementById("buttons");
+buttonsDiv.innerHTML = "";
+
+if(page.valentine){
+const yes = document.createElement("button");
+yes.innerHTML = "YES 😍";
+yes.onclick = ()=>{
+document.getElementById("title").innerHTML = "From one to another, you made my day RAURARAWARAWAWAWAW 💕";
+document.getElementById("text").innerHTML = "btw im in your closet 😏";
+buttonsDiv.innerHTML="";
+};
+
+const no = document.createElement("button");
+no.innerHTML = "NO 😭";
+no.id="noBtn";
+no.onmouseover = moveNo;
+
+buttonsDiv.appendChild(yes);
+buttonsDiv.appendChild(no);
+return;
+}
+
+page.buttons.forEach(btn=>{
+const button=document.createElement("button");
+button.innerHTML=btn.label;
+
+button.onclick=()=>{
+if(btn.action==="next"){
+currentPage++;
+renderPage();
+}
+else if(btn.correct){
+currentPage++;
+renderPage();
+}
+else{
+alert("Wrong answer 😭 try again 💔");
+}
+};
+
+buttonsDiv.appendChild(button);
+});
+}
+
+function moveNo(){
+const btn=document.getElementById("noBtn");
+btn.style.position="absolute";
+btn.style.left=Math.random()*(window.innerWidth-100)+"px";
+btn.style.top=Math.random()*(window.innerHeight-50)+"px";
+}
+
+renderPage();
+
+/* Floating hearts */
+const hearts=document.getElementById("hearts");
+for(let i=0;i<30;i++){
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(15+Math.random()*25)+"px";
+heart.style.animationDuration=(4+Math.random()*5)+"s";
+hearts.appendChild(heart);
+}
+
+</script>
+
+</body>
+</html>
